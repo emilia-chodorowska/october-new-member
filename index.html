@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Tytuł ustawiony statycznie dla robotów i przeglądarki -->
+    <title>Dla nowych osób zarejestrowanych we wrześniu 2025 | doTERRA</title>
+
+    <!-- === META TAGI OPEN GRAPH Z TREŚCI WPISANĄ STATYCZNIE === -->
+    <meta property="og:title" content="Informacje dla nowych osób zarejestrowanych we wrześniu 2025 | doTERRA">
+    <meta property="og:description" content="Program punktowy dla osób zarejestrowanych we wrześniu 2025">
+    <meta property="og:image" content="https://emilia-chodorowska.github.io/september-new-member/images/social-preview.png">
+    <meta property="og:url" content="https://emilia-chodorowska.github.io/september-new-member/">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <!-- ======================================================================= -->
+
+    <!-- Kolor paska adresu na urządzeniach mobilnych -->
+    <meta name="theme-color" content="#ffffff">
+
+    <!-- Dołączamy bibliotekę Tailwind CSS do stylizacji -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Dołączamy czcionkę z Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <!-- === FAVICON === -->
+    <link rel="icon" type="image/x-icon" href="favicon_io/favicon.ico">
+    <link rel="icon" sizes="192x192" href="favicon_io/android-chrome-192x192.png">
+    <link rel="icon" sizes="512x512" href="favicon_io/android-chrome-512x512.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="favicon_io/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon_io/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon_io/favicon-16x16.png">
+
+    
+    <style>
+        /* Dodajemy niestandardową czcionkę do projektu */
+        body {
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden; /* Zapobiega poziomemu przewijaniu */
+        }
+
+        /* Style dla elementów z ramkami debugowania */
+        [data-debug-border] {
+            transition: border-color 0.3s ease-in-out;
+        }
+
+        /* Style dla przełącznika */
+        .toggle-label {
+            transition: background-color 0.3s ease-in-out;
+        }
+        .toggle-dot {
+            transition: transform 0.3s ease-in-out;
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: #48bb78;
+        }
+        .toggle-checkbox:checked + .toggle-label .toggle-dot {
+            transform: translateX(100%);
+        }
+
+        /* Style dla drukowania PDF */
+        @media print {
+            body {
+                background-color: white;
+                padding: 0;
+                margin: 0;
+            }
+
+            /* Ukryj elementy niepotrzebne w PDF */
+            .toggle-checkbox,
+            .toggle-label,
+            [class*="fixed"] {
+                display: none !important;
+            }
+
+            /* Usuń cienie i efekty */
+            .shadow-xl,
+            .shadow-lg,
+            .shadow {
+                box-shadow: none !important;
+            }
+
+            /* Ukryj liście w tle */
+            img[src*="liscie"] {
+                display: none !important;
+            }
+
+            /* Zapobiega rozdzielaniu tabel i ramek między stronami */
+            table,
+            .bg-white.border {
+                page-break-inside: avoid;
+                break-inside: avoid;
+            }
+
+            /* Optymalizacja dla A4 */
+            @page {
+                size: A4;
+                margin: 2cm;
+            }
+
+            /* Dostosuj kontenery */
+            #main-container {
+                max-width: 100%;
+                padding: 0;
+                margin: 0;
+                box-shadow: none;
+            }
+
+            /* Zmniejsz czcionkę w sekcji "Dla osób zarejestrowanych we wrześniu 2025" */
+            #sekcja-wrzesien h2 {
+                font-size: 1.5rem !important;
+                line-height: 1.3 !important;
+                margin-bottom: 1rem !important;
+            }
+
+            #sekcja-wrzesien .text-base {
+                font-size: 0.8rem !important;
+                line-height: 1.4 !important;
+            }
+
+            #sekcja-wrzesien .text-lg {
+                font-size: 0.9rem !important;
+            }
+
+            #sekcja-wrzesien .text-sm {
+                font-size: 0.7rem !important;
+                line-height: 1.3 !important;
+            }
+
+            #sekcja-wrzesien table {
+                font-size: 0.75rem !important;
+                line-height: 1.3 !important;
+            }
+
+            #sekcja-wrzesien th,
+            #sekcja-wrzesien td {
+                padding: 0.3rem 0.5rem !important;
+            }
+
+            #sekcja-wrzesien .space-y-4 > * + * {
+                margin-top: 0.75rem !important;
+            }
+
+            #sekcja-wrzesien p {
+                margin-bottom: 0.5rem !important;
+            }
+
+            #sekcja-wrzesien ul {
+                line-height: 1.3 !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 flex items-center justify-center min-h-screen py-8">
+
+    <!-- SUWAK DO WŁĄCZANIA/WYŁĄCZANIA RAMEK (DEBUGOWANIE) -->
+    <div class="fixed top-4 left-4 z-50 bg-white p-2 rounded-lg shadow-lg hidden">
+        <label for="toggleBorders" class="flex items-center cursor-pointer">
+            <div class="relative">
+                <input type="checkbox" id="toggleBorders" class="toggle-checkbox sr-only" role="switch" aria-checked="false">
+                <div class="toggle-label block bg-gray-600 w-14 h-8 rounded-full transition-colors"></div>
+                <div class="toggle-dot absolute left-1 top-1 bg-white w-6 h-6 rounded-full transition-transform"></div>
+            </div>
+            <div class="ml-3 text-gray-700 font-semibold text-sm">Pokaż kontenery</div>
+        </label>
+    </div>
+
+    <!-- GŁÓWNY KONTENER STRONY -->
+    <div id="main-container" data-debug-border="border-4 border-black" class="relative container max-w-5xl my-8 p-12 sm:p-16 md:p-20 bg-white shadow-xl rounded-lg">
+
+        <!-- GRAFIKI TŁA (LIŚCIE) -->
+        <img
+            src="images/liscie-gora.jpg"
+            alt=""
+            class="absolute top-0 left-0 w-1/3 opacity-30 pointer-events-none z-0"
+            onerror="this.style.display='none'"
+        >
+        <img
+            src="images/liscie-dol.jpg"
+            alt=""
+            class="absolute bottom-0 right-0 w-1/3 opacity-30 pointer-events-none z-0"
+            onerror="this.style.display='none'"
+        >
+
+        <!-- LOGO DOTERRA EUROPE -->
+        <img
+            src="images/doterraeurope.png"
+            alt="Logo doTERRA Europe"
+            class="relative z-20 mx-auto mb-4 w-96 md:w-[28rem]"
+            onerror="this.style.display='none'"
+        >
+
+        <!-- SEKCJA TREŚĆ DO GRAFIKI -->
+        <section id="sekcja-wrzesien" class="relative z-10 mt-6">
+            <h2 class="text-2xl md:text-3xl font-semibold text-slate-800 mb-6 text-center leading-tight">Dla osób zarejestrowanych we wrześniu 2025</h2>
+
+            <div class="bg-white border border-gray-200 rounded-lg shadow p-6">
+                <div class="space-y-3 text-slate-700">
+                    <p class="text-base leading-snug">
+                        Za złożenie zamówień LRP o wartości co najmniej <strong class="text-lg">100 PV w październiku</strong> i <strong class="text-lg">listopadzie</strong> przyznawane są punkty produktowe.
+                    </p>
+
+                    <p class="text-base leading-snug">
+                        Każde kwalifikujące się zamówienie daje <strong class="text-lg">25 punktów</strong>.
+                    </p>
+
+                    <p class="text-base leading-snug">
+                        Łącznie można otrzymać <strong class="text-lg">50 punktów produktowych</strong>, jeśli zamówienia zostaną złożone w dwóch kolejnych miesiącach.
+                    </p>
+
+                    <div class="mt-6 p-4 bg-blue-50 border-l-4 border-blue-400 rounded">
+                        <p class="text-base font-semibold text-slate-800 mb-2 leading-snug">Ważne informacje:</p>
+                        <ul class="space-y-1 text-sm leading-snug">
+                            <li>Punkty przyznawane są w <strong>drugiej połowie miesiąca następującego po miesiącu</strong>, w którym przetworzono zamówienie.</li>
+                            <li>Brak zamówienia w październiku powoduje utratę możliwości uzyskania punktów za listopad.</li>
+                        </ul>
+                    </div>
+
+                    <div class="mt-6">
+                        <p class="text-lg font-bold text-slate-800 mb-3 leading-snug">
+                            Szacowane punkty dostępne w drugiej połowie grudnia: 91 punktów
+                        </p>
+
+                        <div class="overflow-x-auto -mx-4 sm:mx-0">
+                            <div class="inline-block min-w-full align-middle">
+                                <table class="min-w-full bg-white border border-gray-200 rounded-lg shadow text-[10px] sm:text-sm">
+                                    <thead class="bg-gray-50">
+                                        <tr>
+                                            <th class="py-1.5 px-1.5 sm:py-2 sm:px-3 border-b text-left font-semibold text-slate-600">MIESIĄC</th>
+                                            <th class="py-1.5 px-1.5 sm:py-2 sm:px-3 border-b text-left font-semibold text-slate-600">RODZAJ PUNKTÓW</th>
+                                            <th class="py-1.5 px-1.5 sm:py-2 sm:px-3 border-b text-right font-semibold text-slate-600">PUNKTY</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="text-slate-700">
+                                        <tr>
+                                            <td class="py-1.5 px-1.5 sm:py-2 sm:px-3 border-b align-top">Wrzesień</td>
+                                            <td class="py-1.5 px-1.5 sm:py-2 sm:px-3 border-b">Zwrot za wysyłkę</td>
+                                            <td class="py-1.5 px-1.5 sm:py-2 sm:px-3 border-b text-right">7</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="py-1.5 px-1.5 sm:py-2 sm:px-3 border-b align-top" rowspan="3">Październik</td>
+                                            <td class="py-1.5 px-1.5 sm:py-2 sm:px-3 border-b">Zwrot za zamówienie 100PV (10%)</td>
+                                            <td class="py-1.5 px-1.5 sm:py-2 sm:px-3 border-b text-right">10</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="py-1.5 px-1.5 sm:py-2 sm:px-3 border-b">Zwrot za wysyłkę</td>
+                                            <td class="py-1.5 px-1.5 sm:py-2 sm:px-3 border-b text-right">7</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="py-1.5 px-1.5 sm:py-2 sm:px-3 border-b">Spełnienie warunku promocji</td>
+                                            <td class="py-1.5 px-1.5 sm:py-2 sm:px-3 border-b text-right">25</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="py-1.5 px-1.5 sm:py-2 sm:px-3 border-b align-top" rowspan="3">Listopad</td>
+                                            <td class="py-1.5 px-1.5 sm:py-2 sm:px-3 border-b">Zwrot za zamówienie 100PV (10%)</td>
+                                            <td class="py-1.5 px-1.5 sm:py-2 sm:px-3 border-b text-right">10</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="py-1.5 px-1.5 sm:py-2 sm:px-3 border-b">Zwrot za wysyłkę</td>
+                                            <td class="py-1.5 px-1.5 sm:py-2 sm:px-3 border-b text-right">7</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="py-1.5 px-1.5 sm:py-2 sm:px-3 border-b">Spełnienie warunku promocji</td>
+                                            <td class="py-1.5 px-1.5 sm:py-2 sm:px-3 border-b text-right">25</td>
+                                        </tr>
+                                    </tbody>
+                                    <tfoot>
+                                        <tr class="bg-gray-100 text-slate-800">
+                                            <td colspan="2" class="py-1.5 px-1.5 sm:py-2 sm:px-3 font-bold">SUMA</td>
+                                            <td class="py-1.5 px-1.5 sm:py-2 sm:px-3 text-right font-bold">91</td>
+                                        </tr>
+                                    </tfoot>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 p-4 bg-green-50 border-2 border-green-300 rounded">
+                            <p class="text-base font-semibold text-slate-800 mb-2">Wykorzystanie punktów:</p>
+
+                            <p class="text-sm mb-3">
+                                <strong class="text-base">91 punktów</strong> = produkty o wartości około 400 zł do odebrania za <strong class="text-base">9 zł</strong>
+                            </p>
+
+                            <p class="text-sm font-semibold text-slate-800 mb-2">Przykładowe zestawy:</p>
+                            <ul class="grid grid-cols-1 md:grid-cols-2 gap-x-4 gap-y-2 text-sm">
+                                <li>Serenity i Balance (83,5 pkt)</li>
+                                <li>Bergamot i Balance (83 pkt)</li>
+                                <li>Serenity i Citrus Bliss (82,5 pkt)</li>
+                                <li>Bergamot i Citrus Bliss (82 pkt)</li>
+                                <li>Rose Touch (88,5 pkt)</li>
+                                <li>Serum regenerujące do ciała Yarrow|Pom (84 pkt)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const toggleSwitch = document.getElementById('toggleBorders');
+
+            if (!toggleSwitch) {
+                console.error("Nie znaleziono przełącznika ramek.");
+                return;
+            }
+
+            // --- LOGIKA PRZEŁĄCZNIKA RAMEK (DEBUG) ---
+            function toggleBorders() {
+                const show = toggleSwitch.checked;
+                toggleSwitch.setAttribute('aria-checked', show);
+
+                const debugElements = document.querySelectorAll('[data-debug-border]');
+                debugElements.forEach(element => {
+                    const classes = element.getAttribute('data-debug-border').split(' ');
+                    if (show) {
+                        element.classList.add(...classes);
+                        element.style.transition = 'border-color 0.3s ease-in-out';
+                    } else {
+                        element.classList.remove(...classes);
+                    }
+                });
+            }
+
+            // Dodaj obsługę klawiatury dla dostępności
+            toggleSwitch.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    toggleSwitch.checked = !toggleSwitch.checked;
+                    toggleBorders();
+                }
+            });
+
+            toggleSwitch.addEventListener('change', toggleBorders);
+            toggleBorders();
+        });
+    </script>
+
+</body>
+</html>
